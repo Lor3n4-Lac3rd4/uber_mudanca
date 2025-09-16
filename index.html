@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBER MUDANÇA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚚 MoveFácil</h1>
+            <h2><p>Seu Uber de Mudanças - Simples e Rápido</p></h2>
+        
+        <div class="api-key-container">
+            <label for="api-key">Chave API Google Maps:</label>
+            <input type="text" id="api-key" placeholder="Insira sua chave API do Google Maps">
+            <small>É necessária uma chave API válida para calcular a distância real entre os endereços.</small>
+        </div>
+        
+        <form id="mudancaForm">
+            <div class="form-group">
+                <label for="origem">Endereço de Origem:</label>
+                <input type="text" id="origem" placeholder="Digite o endereço de origem completo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="destino">Endereço de Destino:</label>
+                <input type="text" id="destino" placeholder="Digite o endereço de destino completo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="data">Data da Mudança:</label>
+                <input type="date" id="data" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tamanho">Tamanho da Mudança:</label>
+                <select id="tamanho" required>
+                    <option value="">Selecione o tamanho</option>
+                    <option value="pequena">Pequena (até 5 caixas) - R$ 200,00</option>
+                    <option value="media">Média (6-15 caixas) - R$ 350,00</option>
+                    <option value="grande">Grande (16-30 caixas) - R$ 550,00</option>
+                    <option value="extra">Extra Grande (mais de 30 caixas) - R$ 800,00</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Precisa de ajudantes?</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="ajudantes">
+                    <label for="ajudantes">Sim, preciso de ajudantes (R$ 100,00 cada)</label>
+                </div>
+                
+                <div id="quantidadeAjudantesContainer" style="display: none; margin-top: 15px;">
+                    <label for="quantidadeAjudantes">Quantos ajudantes?</label>
+                    <select id="quantidadeAjudantes">
+                        <option value="1">1 ajudante</option>
+                        <option value="2">2 ajudantes</option>
+                        <option value="3">3 ajudantes</option>
+                        <option value="4">4 ajudantes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Calculando distância...</p>
+            </div>
+            
+            <hr>
+            
+            <button type="button" id="calcularBtn" class="btn">Calcular Valor</button>
+        </form>
+    </div>
+    
+    <!-- Pop-up com o resultado -->
+    <div class="popup" id="popupResultado">
+        <div class="popup-content">
+            <span class="close-btn" id="closePopup">&times;</span>
+            <h2>Valor da Sua Mudança</h2>
+            <div class="valor-total" id="valorTotal">R$ 0,00</div>
+            
+            <div class="detalhes">
+                <p><span class="label">Distância:</span> <span class="value" id="distanciaInfo">0 km</span></p>
+                <p><span class="label">Tamanho:</span> <span class="value" id="tamanhoInfo">Não selecionado</span></p>
+                <p><span class="label">Ajudantes:</span> <span class="value" id="ajudantesInfo">0 (R$ 0,00)</span></p>
+                <p><span class="label">Data:</span> <span class="value" id="dataInfo">Não selecionada</span></p>
+                <p><span class="label">Custo por distância:</span> <span class="value" id="custoDistanciaInfo">R$ 0,00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
